@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Плантация малины и клубники — сажаем сад мечты вместе</title>
+<meta name="description" content="Краудфандинг семейного проекта: плантация малины и клубники. Выберите участок и поддержите проект.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#14532d; --green-2:#1f7a43; --red:#d6223f; --red-d:#a8142d;
+  --bg:#f7faf4; --ink:#1c2a21; --muted:#5c6b61; --card:#fff; --line:#dfe8da;
+  --g-free:#d8f0d2; --o-free:#ffe6c7; --r-free:#fddadf;
+  --g-busy:#14532d; --o-busy:#ee8a0c; --r-busy:#d6223f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{width:min(1080px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* Hero */
+.hero{
+  color:#fff;padding:clamp(56px,10vw,120px) 0 clamp(64px,10vw,110px);
+  background:
+    linear-gradient(115deg,rgba(10,50,26,.9),rgba(20,83,45,.72) 55%,rgba(214,34,63,.55)),
+    url("https://images.unsplash.com/photo-1425934398893-310a009a77f9?auto=format&fit=crop&w=1600&q=70") center/cover,
+    var(--green);
+}
+.hero h1{font-size:clamp(2.1rem,6.4vw,4.4rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;max-width:14ch}
+.hero p{margin-top:20px;font-size:clamp(1rem,2.2vw,1.25rem);max-width:52ch;opacity:.95}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 28px;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-d)}
+.btn-ghost{background:transparent;color:var(--green);border:2px solid var(--line)}
+.hero .btn{margin-top:30px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-48px;position:relative}
+.stat{background:var(--card);border-radius:20px;padding:22px 24px;box-shadow:0 12px 34px rgba(20,83,45,.12);border-bottom:5px solid var(--green)}
+.stat:nth-child(2){border-color:var(--red)}
+.stat span{display:block;font-size:.85rem;color:var(--muted);font-weight:600}
+.stat b{display:block;font-size:clamp(1.3rem,3.4vw,2rem);font-weight:800;color:var(--green);margin-top:4px;white-space:nowrap}
+.stat:nth-child(2) b{color:var(--red)}
+
+/* Progress */
+.progress{margin-top:36px;background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.bar-head{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px;gap:10px}
+.bar{height:22px;background:#e9efe5;border-radius:99px;overflow:hidden;position:relative}
+.fill{height:100%;width:0;min-width:0;border-radius:99px;background:linear-gradient(90deg,var(--green-2),var(--red));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.note{margin-top:16px;padding:14px 18px;background:#fff6f0;border-left:5px solid var(--red);border-radius:10px;font-size:.95rem}
+
+section{padding:clamp(44px,7vw,80px) 0 0}
+h2{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;color:var(--green);letter-spacing:-.01em;margin-bottom:24px}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.step .ic{width:56px;height:56px;border-radius:16px;background:var(--g-free);display:grid;place-items:center;font-size:28px;margin-bottom:14px}
+.step:nth-child(2) .ic{background:var(--o-free)}
+.step:nth-child(3) .ic{background:var(--r-free)}
+.step h3{font-size:1.05rem;margin-bottom:4px}
+.step p{color:var(--muted);font-size:.93rem}
+
+/* Map */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:18px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(3px,.8vw,8px);background:var(--card);padding:clamp(8px,2vw,18px);border-radius:20px;border:1px solid var(--line);box-shadow:0 12px 34px rgba(20,83,45,.08)}
+.cell{aspect-ratio:1;border:0;border-radius:clamp(6px,1.2vw,12px);font:inherit;font-weight:700;font-size:clamp(.5rem,1.9vw,.95rem);display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;overflow:hidden;word-break:break-all;line-height:1.1;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.cell.free.p100{background:var(--g-free);color:#1b5e2b}
+.cell.free.p500{background:var(--o-free);color:#8a4b00}
+.cell.free.p1000{background:var(--r-free);color:#9b1229}
+.cell.free:hover{transform:scale(1.1);box-shadow:0 6px 16px rgba(0,0,0,.2);position:relative;z-index:2}
+.cell.busy{color:#fff;cursor:default;font-size:clamp(.42rem,1.6vw,.78rem)}
+.cell.busy.p100{background:var(--g-busy)}
+.cell.busy.p500{background:var(--o-busy)}
+.cell.busy.p1000{background:var(--r-busy)}
+.cell.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+/* Photo cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pc{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover;background:linear-gradient(135deg,var(--g-free),var(--r-free))}
+.pc div{padding:18px 20px 22px}
+.pc h3{margin-bottom:6px}
+.pc p{color:var(--muted);font-size:.93rem}
+
+/* Footer */
+footer{margin-top:clamp(48px,7vw,90px);background:var(--green);color:#dcebd9;padding:44px 0}
+footer h3{color:#fff;margin-bottom:12px}
+footer p{font-size:.85rem;margin-bottom:10px;max-width:90ch}
+footer small{opacity:.7}
+
+/* Modal */
+.ov{position:fixed;inset:0;background:rgba(10,30,18,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(3px)}
+.ov.open{display:flex}
+.modal{background:#fff;border-radius:24px;padding:28px;width:min(440px,100%);max-height:92vh;overflow:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.modal h3{font-size:1.4rem;color:var(--green);margin-bottom:6px}
+.price{font-size:2.2rem;font-weight:800;color:var(--red);margin:6px 0 14px}
+.modal label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+.modal input{width:100%;font:inherit;padding:13px 14px;border:2px solid var(--line);border-radius:12px}
+.modal input:focus{border-color:var(--green-2);outline:0}
+.err{color:var(--red-d);font-size:.85rem;min-height:1.3em;margin-top:6px;font-weight:600}
+.row{display:flex;gap:10px;margin-top:10px}
+.row .btn{flex:1;text-align:center}
+.warn{background:#fff3cd;border:1px solid #f1d27a;border-radius:12px;padding:12px 14px;font-size:.9rem;margin:12px 0 18px}
+.pay{display:block;width:100%;text-align:center;font-size:1.15rem;padding:18px 20px;background:linear-gradient(90deg,var(--red),#ef4a5f);color:#fff;border-radius:16px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(214,34,63,.4);margin-bottom:12px}
+.pay:hover{filter:brightness(.95)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--green);color:#fff;padding:16px 24px;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:.35s;z-index:80;width:min(440px,90%);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:720px){
+  .stats,.steps,.cards{grid-template-columns:1fr}
+  .stats{margin-top:-36px;gap:10px}
+  .stat{padding:16px 20px}
+  .row{flex-direction:column-reverse}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Сажаем сад мечты вместе</h1>
+    <p>Мы — семья, которая хочет вырастить плантацию малины и клубники. Поддержите наш проект: выберите участок на карте, и он станет частью будущего сада.</p>
+    <a class="btn btn-red" href="#map">Выбрать участок</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" aria-live="polite">
+    <div class="stat"><span>Цель</span><b>2 000 000 ₽</b></div>
+    <div class="stat"><span>Собрано</span><b id="sCollected">0 ₽</b></div>
+    <div class="stat"><span>Занято участков</span><b id="sTaken">0/100</b></div>
+  </div>
+
+  <div class="progress">
+    <div class="bar-head"><span>Прогресс сбора</span><span id="pct">0%</span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div class="fill" id="fill"></div></div>
+    <div class="note">Если мы соберем меньше 300 000 ₽ — все средства будут переданы в детский дом (с полным отчетом). Если больше — мы начнем подготовку плантации.</div>
+  </div>
+
+  <section id="how">
+    <h2>Как это работает</h2>
+    <div class="steps">
+      <div class="step"><div class="ic" aria-hidden="true">🗺️</div><h3>1. Выберите участок</h3><p>Найдите на карте свободную клетку. Цена указана внутри: 100, 500 или 1 000 ₽.</p></div>
+      <div class="step"><div class="ic" aria-hidden="true">✍️</div><h3>2. Введите имя</h3><p>Ваше имя или ник появится на участке — от 2 до 12 символов.</p></div>
+      <div class="step"><div class="ic" aria-hidden="true">💳</div><h3>3. Оплатите</h3><p>Перейдите по ссылке и оплатите через СБП в приложении Ozon.</p></div>
+    </div>
+  </section>
+
+  <section id="map">
+    <h2>Карта участков</h2>
+    <div class="legend">
+      <span><i style="background:var(--g-free)"></i>100 ₽</span>
+      <span><i style="background:var(--o-free)"></i>500 ₽</span>
+      <span><i style="background:var(--r-free)"></i>1 000 ₽</span>
+      <span>Яркий цвет — участок уже занят</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="about">
+    <h2>О проекте</h2>
+    <div class="cards">
+      <article class="pc">
+        <img src="https://images.unsplash.com/photo-1577069861033-55d04cec4ef5?auto=format&fit=crop&w=700&q=70" alt="Спелая малина" loading="lazy" onerror="this.style.visibility='hidden'">
+        <div><h3>Малина</h3><p>Ароматные ряды ремонтантной малины, которая плодоносит с июля до первых заморозков.</p></div>
+      </article>
+      <article class="pc">
+        <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=700&q=70" alt="Спелая клубника" loading="lazy" onerror="this.style.visibility='hidden'">
+        <div><h3>Клубника</h3><p>Сладкие сорта для свежих ягод, варенья и семейных чаепитий.</p></div>
+      </article>
+      <article class="pc">
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=70" alt="Счастливая семья" loading="lazy" onerror="this.style.visibility='hidden'">
+        <div><h3>Семейное дело</h3><p>Мы будем растить сад своими руками и честно рассказывать, как идут дела.</p></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>Публичная оферта о добровольном пожертвовании</h3>
+    <p>Настоящий текст является публичным предложением (офертой) физическим лицам внести добровольное пожертвование на поддержку семейного проекта «Плантация малины и клубники».</p>
+    <p>Перевод средств не является покупкой товара или услуги. Выбор «участка» на карте символический: он не создает права собственности, аренды или иных имущественных прав на землю или урожай и не предполагает встречного предоставления.</p>
+    <p>Если по итогам сбора будет собрано менее 300 000 ₽, все средства будут переданы в детский дом с публикацией полного отчета. Если сумма окажется больше, средства будут направлены на подготовку плантации. Совершая перевод, вы соглашаетесь с условиями этой оферты.</p>
+    <small>© Плантация малины и клубники</small>
+  </div>
+</footer>
+
+<!-- Booking modal -->
+<div class="ov" id="ovBook" role="dialog" aria-modal="true" aria-labelledby="bTitle">
+  <div class="modal">
+    <h3 id="bTitle">Участок <span id="bNum"></span></h3>
+    <div class="price" id="bPrice"></div>
+    <label for="bName">Ваше имя или ник (2–12 символов)</label>
+    <input id="bName" type="text" maxlength="12" autocomplete="off" placeholder="Например, Анна">
+    <div class="err" id="bErr" role="alert"></div>
+    <div class="row">
+      <button class="btn btn-ghost" id="bCancel" type="button">Отмена</button>
+      <button class="btn btn-red" id="bOk" type="button">Забронировать</button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment modal -->
+<div class="ov" id="ovPay" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="modal">
+    <h3 id="pTitle">Участок забронирован!</h3>
+    <p>Сумма к оплате:</p>
+    <div class="price" id="pSum"></div>
+    <div class="warn"><b>Внимание!</b> Ссылка на оплату работает только с телефона (в приложении Ozon или мобильном браузере).</div>
+    <a class="pay" href="https://finance.ozon.ru/apps/sbp/ozonbankpay/01a240d2-ee83-722c-8821-4e9bdfdb8da5" target="_blank" rel="noopener noreferrer">Оплатить через Ozon</a>
+    <button class="btn btn-ghost" id="pDone" type="button" style="width:100%">Я оплатил(а)</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='berry_plantation_v1', TOTAL=100, GOAL=2000000;
+  var state=null, current=null;
+  var $=function(id){return document.getElementById(id)};
+  var fmt=function(n){return n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ₽'};
+
+  function load(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(raw){
+        var s=JSON.parse(raw);
+        if(s && Array.isArray(s.prices) && s.prices.length===TOTAL && s.names && typeof s.names==='object') return s;
+      }
+    }catch(e){}
+    var vals=[100,500,1000], prices=[];
+    for(var i=0;i<TOTAL;i++) prices.push(vals[Math.floor(Math.random()*3)]);
+    return {prices:prices,names:{}};
+  }
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){} }
+
+  function render(){
+    var grid=$('grid'); grid.innerHTML='';
+    state.prices.forEach(function(p,i){
+      var b=document.createElement('button');
+      var name=state.names[i];
+      b.type='button'; b.dataset.i=i;
+      b.className='cell p'+p+(name?' busy':' free');
+      if(name){ b.textContent=name; b.title='Участок '+(i+1)+' — '+name; b.setAttribute('aria-label','Участок '+(i+1)+' занят: '+name); b.disabled=true; }
+      else { b.textContent=p; b.setAttribute('aria-label','Участок '+(i+1)+', '+p+' рублей, свободен'); }
+      grid.appendChild(b);
+    });
+    stats();
+  }
+  function stats(){
+    var sum=0,n=0;
+    for(var k in state.names){ if(state.names.hasOwnProperty(k)){ sum+=state.prices[k]; n++; } }
+    $('sCollected').textContent=fmt(sum);
+    $('sTaken').textContent=n+'/'+TOTAL;
+    var pct=sum/GOAL*100;
+    $('fill').style.width=(sum>0?Math.max(pct,1.2):0)+'%';
+    $('pct').textContent=(pct<10?pct.toFixed(1):Math.round(pct))+'% от 2 000 000 ₽';
+    $('bar').setAttribute('aria-valuenow',Math.round(pct));
+  }
+
+  function open(id){ $(id).classList.add('open'); }
+  function close(id){ $(id).classList.remove('open'); }
+
+  $('grid').addEventListener('click',function(e){
+    var c=e.target.closest('.cell.free'); if(!c) return;
+    current=+c.dataset.i;
+    $('bNum').textContent='№'+(current+1);
+    $('bPrice').textContent=fmt(state.prices[current]);
+    $('bName').value=''; $('bErr').textContent='';
+    open('ovBook');
+    setTimeout(function(){$('bName').focus()},50);
+  });
+
+  function book(){
+    var name=$('bName').value.trim().replace(/\s+/g,' ');
+    if(name.length<2||name.length>12){ $('bErr').textContent='Имя должно содержать от 2 до 12 символов.'; return; }
+    if(current===null||state.names[current]){ close('ovBook'); return; }
+    state.names[current]=name; save();
+    var idx=current, price=state.prices[idx];
+    close('ovBook'); render();
+    var cell=$('grid').children[idx]; if(cell) cell.classList.add('pop');
+    $('pSum').textContent=fmt(price);
+    open('ovPay'); current=null;
+  }
+  $('bOk').addEventListener('click',book);
+  $('bName').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); book(); } });
+  $('bCancel').addEventListener('click',function(){ close('ovBook'); current=null; });
+
+  var tt;
+  function toast(msg){
+    var t=$('toast'); t.textContent=msg; t.classList.add('show');
+    clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show')},4500);
+  }
+  $('pDone').addEventListener('click',function(){
+    close('ovPay');
+    toast('Спасибо! Вы помогаете посадить наш сад мечты 🍓');
+  });
+
+  ['ovBook','ovPay'].forEach(function(id){
+    $(id).addEventListener('click',function(e){ if(e.target===this){ close(id); if(id==='ovBook') current=null; } });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ close('ovBook'); close('ovPay'); current=null; }
+  });
+
+  state=load(); save(); render();
+})();
+</script>
+</body>
+</html>
